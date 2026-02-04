@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Successful</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="success-box">
+  <h1>✅ Order Successful!</h1>
+  <p>Your payment was completed successfully.</p>
+
+<a href="https://wa.me/919876543210" class="btn">
+Contact on WhatsApp
+</a>
+
+<a href="{{ url_for('menu') }}" class="btn">
+Order Again
+</a>
+</div>
+
+</body>
+</html>

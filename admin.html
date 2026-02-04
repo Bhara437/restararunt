@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Orders</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f8f8; margin: 0; padding: 20px; }
+    h1 { color: #8B0000; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 30px; background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    th, td { padding: 12px; border: 1px solid #ddd; text-align: center; }
+    th { background: #8B0000; color: white; }
+    .cod { background: #ffe5e5; color: #b22222; font-weight: bold; padding: 5px 10px; border-radius: 5px; }
+    .online { background: #e5ffe5; color: green; font-weight: bold; padding: 5px 10px; border-radius: 5px; }
+    button { background: #ff6347; border: none; padding: 8px 12px; color: white; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #e5533d; }
+  </style>
+</head>
+<body>
+  <h1>Admin - Orders List</h1>
+  <table id="ordersTable">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Items</th>
+        <th>Payment Method</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function loadOrders() {
+      const res = await fetch("/orders");
+      const orders = await res.json();
+      const tbody = document.querySelector("#ordersTable tbody");
+      tbody.innerHTML = "";
+
+      orders.forEach(order => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${order.id}</td>
+          <td>${order.name}</td>
+          <td>${order.email}</td>
+          <td>${order.cart.map(item => item.item + " (₹" + item.price + ")").join(", ")}</td>
+          <td class="${order.paymentMethod === 'COD' ? 'cod' : 'online'}">${order.paymentMethod}</td>
+          <td>${new Date(order.date).toLocaleString()}</td>
+          <td><button onclick="deleteOrder(${order.id})">Delete</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function deleteOrder(id) {
+      if (confirm("Are you sure you want to delete order " + id + "?")) {
+        const res = await fetch("/orders/" + id, { method: "DELETE" });
+        const data = await res.json();
+        alert(data.message);
+        loadOrders();
+      }
+    }
+
+    // Load orders on page load
+    loadOrders();
+  </script>
+</body>
+</html>

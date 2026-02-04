@@ -1,0 +1,228 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #f7f7f7;
+  color: #222;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================
+   HEADER & NAVBAR
+========================= */
+header {
+  background: #ffffff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  color: #111;
+}
+
+nav a {
+  margin-left: 24px;
+  font-weight: 500;
+  color: #333;
+}
+
+nav a:hover {
+  color: #c89b3c;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  height: 80vh;
+  background: url("https://images.unsplash.com/photo-1604908177522-432a5aab5f59")
+    center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.hero div {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 40px 50px;
+  border-radius: 18px;
+}
+
+.hero h2 {
+  font-size: 46px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section {
+  padding: 70px 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+section h2 {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 40px;
+}
+
+/* =========================
+   MENU GRID
+========================= */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.item {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+}
+
+.item img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 15px;
+}
+
+.item h3 {
+  margin: 10px 0 6px;
+  font-size: 20px;
+}
+
+.price {
+  color: #c89b3c;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* =========================
+   ORDER BUTTON
+========================= */
+.order-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 20px;
+  background: #111;
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.order-btn:hover {
+  background: #c89b3c;
+  color: #111;
+}
+
+/* =========================
+   ABOUT & CONTACT
+========================= */
+.about,
+.contact {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 50px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background: #111;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px;
+  margin-top: 60px;
+  font-size: 14px;
+}
+
+/* =========================
+   WHATSAPP FLOATING BUTTON
+========================= */
+.whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  background: #25d366;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  nav a {
+    margin-left: 14px;
+    font-size: 14px;
+  }
+
+  .hero h2 {
+    font-size: 32px;
+  }
+
+  .hero div {
+    padding: 30px;
+  }
+
+  section {
+    padding: 50px 20px;
+  }
+
+  .about,
+  .contact {
+    padding: 30px;
+  }
+}

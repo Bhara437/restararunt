@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>UPI Payment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Pay with UPI</h1>
+
+<div class="upi-box">
+  <h2>{{ item }}</h2>
+  <p>Amount: ₹{{ price }}</p>
+
+  <!-- Replace with your QR -->
+  <img src="{{ url_for('static', filename='upi_qr.png') }}" class="qr">
+
+  <p>Scan using PhonePe / GPay / Paytm</p>
+</div>
+
+</body>
+</html>

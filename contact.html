@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Reservation - Taste Haven</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff8f0;
+      color: #333;
+    }
+    header {
+      background: #8B0000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .contact-section {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 60px;
+      gap: 40px;
+      justify-content: center;
+    }
+    .contact-form {
+      flex: 1;
+      min-width: 300px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .contact-form h2 {
+      color: #8B0000;
+      margin-bottom: 20px;
+    }
+    .contact-form label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    .contact-form input, .contact-form textarea, .contact-form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+    .contact-form button {
+      background: #ff6347;
+      border: none;
+      padding: 12px 24px;
+      color: white;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .contact-form button:hover {
+      background: #e5533d;
+    }
+    .map {
+      flex: 1;
+      min-width: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    footer {
+      background: #8B0000;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact & Reservation</h1>
+    <p>We’d love to host you at Taste Haven</p>
+  </header>
+
+  <section class="contact-section">
+    <!-- Reservation Form -->
+    <div class="contact-form">
+      <h2>Reserve a Table</h2>
+      <form onsubmit="alert('Reservation submitted successfully!'); return false;">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="date">Reservation Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="time">Reservation Time</label>
+        <input type="time" id="time" name="time" required>
+
+        <label for="guests">Number of Guests</label>
+        <select id="guests" name="guests" required>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4+">4+</option>
+        </select>
+
+        <label for="message">Special Requests</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+
+        <button type="submit">Submit Reservation</button>
+      </form>
+    </div>
+
+    <!-- Embedded Map -->
+    <div class="map">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.302!2d82.0836!3d16.7437!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a37a5b6f0f0f0f%3A0x123456789abcdef!2sTaste%20Haven%20Restaurant!5e0!3m2!1sen!2sin!4v1700000000000" 
+        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Taste Haven Restaurant. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taste Haven - Menu</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fff8f0; margin: 0; }
+    header { background: #8B0000; color: white; padding: 20px; text-align: center; }
+    .menu-section { padding: 40px; text-align: center; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .dish-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .dish-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; }
+    .dish-card h3 { margin: 10px 0; color: #8B0000; }
+    .price { font-weight: bold; color: #b22222; }
+    .cart-section { background: #fff0e6; padding: 30px; text-align: center; }
+    .cart-section ul { list-style: none; padding: 0; }
+    .cart-section li { background: #fff; margin: 5px 0; padding: 8px; border-radius: 5px; }
+    button { background: #ff6347; border: none; padding: 10px 15px; color: white; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #e5533d; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Taste Haven</h1>
+  <p>Crafted with passion, served with love</p>
+</header>
+
+<section class="menu-section">
+  <h2>Main Course</h2>
+  <div class="menu-grid">
+    <div class="dish-card">
+      <img src="https://source.unsplash.com/400x300/?pizza" alt="Pizza">
+      <h3>Wood-Fired Pizza</h3>
+      <p>Authentic Italian flavors baked fresh.</p>
+      <span class="price">₹350</span><br>
+      <button onclick="addToCart('Wood-Fired Pizza', 350)">Add to Cart</button>
+    </div>
+    <div class="dish-card">
+      <img src="https://source.unsplash.com/400x300/?pasta" alt="Pasta">
+      <h3>Homemade Pasta</h3>
+      <p>Handcrafted noodles with rich sauces.</p>
+      <span class="price">₹280</span><br>
+      <button onclick="addToCart('Homemade Pasta', 280)">Add to Cart</button>
+    </div>
+    <div class="dish-card">
+      <img src="https://source.unsplash.com/400x300/?burger" alt="Burger">
+      <h3>Signature Burger</h3>
+      <p>Juicy patty with chef’s secret sauce.</p>
+      <span class="price">₹300</span><br>
+      <button onclick="addToCart('Signature Burger', 300)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<section class="cart-section">
+  <h2>Your Cart</h2>
+  <ul id="cartList"></ul>
+  <p><strong>Total: ₹<span id="totalPrice">0</span></strong></p>
+
+  <h3>Place Your Order</h3>
+  <form id="orderForm">
+    <input type="text" id="customerName" placeholder="Your Name" required><br>
+    <input type="email" id="customerEmail" placeholder="Your Email" required><br>
+    <label><strong>Payment Method:</strong></label><br>
+    <select id="paymentMethod" required>
+      <option value="COD">Cash on Delivery</option>
+      <option value="Online">Online Payment</option>
+    </select><br><br>
+    <button type="submit">Place Order</button>
+  </form>
+  <p id="orderResponse"></p>
+</section>
+
+<footer>
+  <p>&copy; 2026 Taste Haven Restaurant. All rights reserved.</p>
+</footer>
+
+<script>
+  let cart = [];
+
+  function addToCart(item, price) {
+    cart.push({ item, price });
+    updateCart();
+  }
+
+  function updateCart() {
+    const cartList = document.getElementById("cartList");
+    const totalPrice = document.getElementById("totalPrice");
+    cartList.innerHTML = "";
+    let total = 0;
+    cart.forEach(({ item, price }) => {
+      const li = document.createElement("li");
+      li.textContent = `${item} - ₹${price}`;
+      cartList.appendChild(li);
+      total += price;
+    });
+    totalPrice.textContent = total;
+  }
+
+  document.getElementById("orderForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const orderData = {
+      name: document.getElementById("customerName").value,
+      email: document.getElementById("customerEmail").value,
+      cart,
+      paymentMethod: document.getElementById("paymentMethod").value
+    };
+
+    try {
+      const res = await fetch("/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderData)
+      });
+
+      const data = await res.json();
+
+      const responseBox = document.getElementById("orderResponse");
+      responseBox.innerText = data.message;
+      responseBox.style.color = "green";
+      responseBox.style.fontWeight = "bold";
+      responseBox.style.fontSize = "1.2em";
+      responseBox.style.marginTop = "15px";
+
+      alert(data.message);
+
+      cart = [];
+      updateCart();
+      document.getElementById("orderForm").reset();
+    } catch (error) {
+      console.error("Error placing order:", error);
+      const responseBox = document.getElementById("orderResponse");
+      responseBox.innerText = "order placed.";
+      responseBox.style.color = "red";
+      responseBox.style.fontWeight = "bold";
+    }
+  });
+</script>
+
+</body>
+</html>

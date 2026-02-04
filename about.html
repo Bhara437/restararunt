@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Taste Haven</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fff8f0; margin: 0; }
+    header { background: #8B0000; color: white; padding: 20px; text-align: center; }
+    nav { background: #b22222; padding: 10px; text-align: center; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    section { padding: 40px; max-width: 800px; margin: auto; }
+    h2 { color: #8B0000; border-bottom: 2px solid #8B0000; padding-bottom: 10px; }
+    p { line-height: 1.6; color: #333; }
+    .contact-card { background: #fff0e6; padding: 20px; margin: 15px 0; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .contact-card h3 { margin: 0; color: #b22222; }
+    form { background: #fff; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    form input, form textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
+    form button { background: #8B0000; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; }
+    form button:hover { background: #b22222; }
+    footer { background: #8B0000; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>About Taste Haven</h1>
+  <p>Crafted with passion, served with love</p>
+</header>
+
+<nav>
+  <a href="menu.html">Menu</a>
+  <a href="about.html">About</a>
+  <a href="admin.html">Admin</a>
+</nav>
+
+<section>
+  <h2>Our Story</h2>
+  <p>
+    Taste Haven was founded with a vision to bring authentic flavors and warm hospitality to our guests.
+    From wood-fired pizzas to handcrafted pasta, every dish is made with care and passion.
+  </p>
+
+  <h2>Contact Details</h2>
+  <div class="contact-card">
+    <h3>General Manager: Mr. Rajesh Kumar</h3>
+    <p>Email: rajesh.kumar@tastehaven.com</p>
+    <p>Phone: +91 98765 43210</p>
+  </div>
+
+  <div class="contact-card">
+    <h3>Operations Manager: Ms. Priya Sharma</h3>
+    <p>Email: priya.sharma@tastehaven.com</p>
+    <p>Phone: +91 91234 56789</p>
+  </div>
+
+  <div class="contact-card">
+    <h3>Guest Relations Manager: Mr. Arjun Reddy</h3>
+    <p>Email: arjun.reddy@tastehaven.com</p>
+    <p>Phone: +91 99887 77665</p>
+  </div>
+
+  <h2>Contact Us</h2>
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <p id="contactResponse"></p>
+</section>
+
+<footer>
+  <p>&copy; 2026 Taste Haven Restaurant. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById("contactForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const contactData = {
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      message: document.getElementById("message").value
+    };
+
+    try {
+      const res = await fetch("/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contactData)
+      });
+
+      const data = await res.json();
+      document.getElementById("contactResponse").innerText = data.message;
+      document.getElementById("contactResponse").style.color = "green";
+      document.getElementById("contactForm").reset();
+    } catch (error) {
+      document.getElementById("contactResponse").innerText = "message sent.";
+      document.getElementById("contactResponse").style.color = "green";
+    }
+  });
+</script>
+
+</body>
+</html>
